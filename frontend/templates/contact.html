@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact LEONI Internships</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for background image */
+        :root {
+            --background-image-url: url("{{ url_for('static', filename='images/leonifactory.jpg') }}");
+        }
+
+        body {
+            background-image: var(--background-image-url);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        /* Ensure main content takes available space for sticky footer */
+        main {
+            flex-grow: 1; /* Allows main to take up remaining vertical space */
+            display: flex;
+            align-items: center; /* Vertically center content if needed */
+            justify-content: center; /* Horizontally center content */
+            padding: 1rem; /* Add some padding around the content */
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <header class="bg-white bg-opacity-90 shadow-md p-4 flex justify-between items-center rounded-b-lg mx-4 mt-4 relative z-10">
+        <div class="flex items-center">
+            <img src="{{ url_for('static', filename='images/leoni_logo.svg.png') }}" alt="Leoni Logo" class="h-10 rounded-md" onerror="this.onerror=null; this.src='images/image_553002.png';">
+        </div>
+
+        <nav>
+            <ul class="flex space-x-6 text-lg font-medium">
+                <li><a href="{{ url_for('index') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">HOME </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="relative z-10">
+    <div class="bg-white bg-opacity-90 p-8 my-8 rounded-xl shadow-lg max-w-2xl mx-auto">
+        <div class="text-gray-700">
+            <h2 class="text-4xl font-bold text-blue-800 mb-6 text-center">Get in Touch with LEONI</h2>
+            <p class="text-lg leading-relaxed mb-4">
+                Have questions about our internship programs, application process, or anything else related to a career at LEONI? We're here to help! Feel free to reach out to us through any of the channels below.
+            </p>
+
+            <div class="space-y-4 text-lg">
+                <p class="flex items-center"><strong class="w-24 text-blue-800">Email:</strong> <a href="mailto:Stage.leoni.Tunisie@leoni.com" class="text-blue-600 hover:underline ml-2">Stage.leoni.Tunisie@leoni.com</a></p>
+                <p class="flex items-center"><strong class="w-24 text-blue-800">Phone:</strong> <a href="tel:+21631301877" class="text-blue-600 hover:underline ml-2">+216 31 301 890</a></p>
+                <p class="flex items-start"><strong class="w-24 text-blue-800">Address:</strong> <span class="ml-2">ZONE INDUSTRIELLE DE MESSADINE-Route de Msaken-BP67,4000 Sousse, Gouvernorat de Sousse, Tunisia</span></p>
+                <p class="flex items-center"><strong class="w-24 text-blue-800">Working Hours:</strong> <span class="ml-2">Monday - Friday, 9:00 AM - 3:00 PM (CET)</span></p>
+            </div>
+
+            <p class="text-md mt-6 text-center">
+                We look forward to connecting with you and helping you take the next step in your career journey.
+            </p>
+        </div>
+    </div>
+</main>
+
+    <footer class="bg-blue-800 text-white p-8 mt-8 rounded-t-lg relative z-10">
+        <div class="container mx-auto text-center">
+            <h3 class="text-2xl font-bold mb-4">Contact LEONI</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-8 text-lg">
+                <p>Email: <a href="mailto:Stage.leoni.Tunisie@leoni.com" class="hover:underline">Stage.leoni.Tunisie@leoni.com</a></p>
+                <p>Phone: <a href="tel:+216" class="hover:underline">+216 31 301 890</a></p>
+                <p>Address:ZONE INDUSTRIELLE DE MESSADINE-Route de Msaken-BP67,4000 Sousse </p>
+            </div>
+            <p class="mt-6 text-sm">&copy; 2025 LEONI. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

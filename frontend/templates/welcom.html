@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leoni Internship Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body>
+    <header class="bg-white bg-opacity-90 shadow-md p-4 flex justify-between items-center rounded-b-lg mx-4 mt-4 relative z-10">
+        <div class="flex items-center">
+            <img src="{{ url_for('static', filename='images/leoni_logo.svg.png') }}" alt="Leoni Logo" class="h-10 rounded-md" onerror="this.onerror=null;">
+        </div>
+
+        <nav>
+            <ul class="flex space-x-6 text-lg font-medium">
+                <li><a href="{{ url_for('login') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">LOGIN </a></li>
+                <li><a href="{{ url_for('offers') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">OFFERS</a></li>
+                <li><a href="{{ url_for('contact') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4 relative z-10">
+        <div class="text-center text-white bg-blue-800 bg-opacity-70 p-8 rounded-xl max-w-3xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight animate-text-1">
+                WELCOME TO LEONI INTERNSHIP PLATFORM
+            </h1>
+            <p class="text-xl sm:text-2xl md:text-3xl font-semibold mb-8 animate-text-2">
+                YOUR FIRST STEP TOWARD A BRILLIANT CAREER
+            </p>
+            <button id="letsGoButton" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg transform transition duration-300 hover:scale-105">
+                Let's Go!
+            </button>
+            <p class="text-md sm:text-lg mt-6 text-gray-200">
+                One click closer to your dream internship at LEONI
+            </p>
+        </div>
+    </main>
+
+    <section class="bg-white bg-opacity-90 p-8 mt-8 mx-4 rounded-xl shadow-lg relative z-10">
+        <h2 class="text-4xl font-bold text-blue-800 text-center mb-8">About LEONI</h2>
+        <div class="flex flex-col md:flex-row items-center md:space-x-8">
+            <div class="md:w-1/2 mb-6 md:mb-0">
+                <p class="text-2xl font-bold text-blue-700 mb-4">
+                    Innovating the future of energy and data management.
+                </p>
+                <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                    <strong class="text-blue-800">LEONI is a global leader</strong> in providing innovative products, solutions, and services for energy and data management, primarily serving the automotive sector and diverse industries worldwide. Our comprehensive value chain encompasses everything from basic wires and optical fibers to advanced standardized and special cables, as well as complex assembled cable systems. We also specialize in intelligent products and smart services designed to meet tomorrow's challenges.
+                </p>
+                <p class="text-gray-700 text-lg leading-relaxed">
+                    As a globally recognized company, LEONI is dedicated to nurturing new talent through our extensive and comprehensive internship programs. We offer a wide array of career opportunities, inviting bright minds to join us in a dynamic environment where they can innovate, grow, and contribute to groundbreaking projects. Your journey towards a brilliant career starts here, at the forefront of technological advancement.
+                </p>
+            </div>
+            <div class="md:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <img src="{{ url_for('static', filename='images/l1.jpg') }}" alt="LEONI Building" class="w-full h-auto rounded-lg shadow-md transform transition duration-300 hover:scale-105 hover:shadow-xl">
+                <img src="{{ url_for('static', filename='images/l2.jpg') }}" alt="LEONI Innovation" class="w-full h-auto rounded-lg shadow-md transform transition duration-300 hover:scale-105 hover:shadow-xl">
+                <img src="{{ url_for('static', filename='images/l3.jpg') }}" alt="LEONI Team" class="w-full h-auto rounded-lg shadow-md sm:col-span-2 md:col-span-1 transform transition duration-300 hover:scale-105 hover:shadow-xl">
+                <img src="{{ url_for('static', filename='images/l4.jpg') }}" alt="LEONI Technology" class="w-full h-auto rounded-lg shadow-md sm:col-span-2 md:col-span-1 transform transition duration-300 hover:scale-105 hover:shadow-xl">
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white bg-opacity-90 p-8 mt-8 mx-4 rounded-xl shadow-lg relative z-10">
+        <h2 class="text-4xl font-bold text-blue-800 text-center mb-8">Our Internship Programs</h2>
+        <p class="text-xl text-gray-700 text-center mb-10 max-w-2xl mx-auto">
+            Explore diverse internship opportunities designed to give you hands-on experience and accelerate your professional growth at LEONI.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-blue-100 p-6 rounded-lg shadow-md hover:shadow-xl transform transition duration-300 hover:scale-105 cursor-pointer border-t-4 border-blue-600">
+                <h3 class="text-2xl font-bold text-blue-800 mb-3">Engineering Internships</h3>
+                <p class="text-gray-700">Dive into cutting-edge projects in electrical, mechanical, and software engineering, contributing to innovative solutions.</p>
+                <a href="{{ url_for('offers', category='engineering') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">View Offers &rarr;</a>
+            </div>
+
+            <div class="bg-green-100 p-6 rounded-lg shadow-md hover:shadow-xl transform transition duration-300 hover:scale-105 cursor-pointer border-t-4 border-green-600">
+                <h3 class="text-2xl font-bold text-green-800 mb-3">Business & Management</h3>
+                <p class="text-gray-700">Gain insights into global operations, supply chain, marketing, and human resources within a leading industrial company.</p>
+                <a href="{{ url_for('offers', category='business') }}" class="mt-4 inline-block text-green-600 hover:text-green-800 font-semibold">View Offers &rarr;</a>
+            </div>
+
+            <div class="bg-purple-100 p-6 rounded-lg shadow-md hover:shadow-xl transform transition duration-300 hover:scale-105 cursor-pointer border-t-4 border-purple-600">
+                <h3 class="text-2xl font-bold text-purple-800 mb-3">IT & Digitalization</h3>
+                <p class="text-gray-700">Work on enterprise systems, data analytics, cybersecurity, and digital transformation initiatives that shape our future.</p>
+                <a href="{{ url_for('offers', category='it') }}" class="mt-4 inline-block text-purple-600 hover:text-purple-800 font-semibold">View Offers &rarr;</a>
+            </div>
+
+            <div class="bg-yellow-100 p-6 rounded-lg shadow-md hover:shadow-xl transform transition duration-300 hover:scale-105 cursor-pointer border-t-4 border-yellow-600">
+                <h3 class="text-2xl font-bold text-yellow-800 mb-3">Research & Development</h3>
+                <p class="text-gray-700">Contribute to groundbreaking research and development projects, pushing the boundaries of technology and innovation.</p>
+                <a href="{{ url_for('offers', category='rd') }}" class="mt-4 inline-block text-yellow-600 hover:text-yellow-800 font-semibold">View Offers &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="bg-blue-800 text-white p-8 mt-8 rounded-t-lg relative z-10">
+        <div class="container mx-auto text-center">
+            <h3 class="text-2xl font-bold mb-4">Contact LEONI</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-8 text-lg">
+                <p>Email: <a href="mailto:info@leoni.com" class="hover:underline">Stage.leoni.Tunisie@leoni.com</a></p>
+                <p>Phone: <a href="tel:+216" class="hover:underline">+216 31 301 890</a></p>
+                <p>Address:Address:ZONE INDUSTRIELLE DE MESSADINE-Route de Msaken-BP67,4000 Sousse </p>
+            </div>
+            <p class="mt-6 text-sm">&copy; 2025 LEONI. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('letsGoButton').addEventListener('click', function() {
+            // Correction: Use the function name 'login_page' to redirect to the login page
+            window.location.href = "{{ url_for('login') }}";
+        });
+    </script>
+</body>
+</html>

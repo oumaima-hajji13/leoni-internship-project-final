@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Registration - LEONI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='images/leonifactory.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-white bg-opacity-90 shadow-md p-4 flex justify-between items-center rounded-b-lg mx-4 mt-4 relative z-10">
+        <div class="flex items-center">
+            <img src="{{ url_for('static', filename='images/leoni_logo.svg.png') }}" alt="Leoni Logo" class="h-10 rounded-md">
+        </div>
+        <nav>
+            <ul class="flex space-x-6 text-lg font-medium">
+                <li><a href="{{ url_for('index') }}" class="text-blue-600 hover:text-blue-800 font-semibold">HOME</a></li>
+                <li><a href="{{ url_for('login') }}" class="text-blue-600 hover:text-blue-800 font-semibold">LOGIN</a></li>
+                <li><a href="{{ url_for('contact') }}" class="text-blue-600 hover:text-blue-800 font-semibold">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-grow flex items-center justify-center p-4">
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="absolute top-4 right-4 space-y-2">
+                    {% for category, message in messages %}
+                        <div class="bg-{{ 'red' if category == 'danger' or category == 'warning' else 'green' }}-100 border border-{{ 'red' if category == 'danger' or category == 'warning' else 'green' }}-400 text-{{ 'red' if category == 'danger' or category == 'warning' else 'green' }}-700 px-4 py-3 rounded-lg shadow-md relative" role="alert">
+                            <strong class="font-bold">{{ 'Success!' if category == 'success' else 'Error!' }}</strong>
+                            <span class="block sm:inline">{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="bg-white bg-opacity-95 p-8 rounded-xl shadow-lg w-full max-w-md">
+            <h2 class="text-3xl font-extrabold text-green-800 mb-6 text-center">Monitor Registration</h2>
+            <p class="text-gray-600 text-center mb-6 text-sm">For internship supervisors and mentors</p>
+
+            <form action="{{ url_for('signup_monitor') }}" method="POST" class="space-y-4">
+                <div>
+                    <label for="full_name" class="block text-gray-700 text-sm font-bold mb-2">Full Name:</label>
+                    <input type="text" id="full_name" name="full_name" required
+                           class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-green-500"
+                           placeholder="Enter your full name">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email:</label>
+                    <input type="email" id="email" name="email" required
+                           class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-green-500"
+                           placeholder="Enter your email address">
+                </div>
+
+                <div>
+                    <label for="username" class="block text-gray-700 text-sm font-bold mb-2">Username:</label>
+                    <input type="text" id="username" name="username" required
+                           class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-green-500"
+                           placeholder="Choose a username">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-gray-700 text-sm font-bold mb-2">Password:</label>
+                    <input type="password" id="password" name="password" required
+                           class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-green-500"
+                           placeholder="Enter your password">
+                </div>
+
+                <div>
+                    <label for="confirm_password" class="block text-gray-700 text-sm font-bold mb-2">Confirm Password:</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required
+                           class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-green-500"
+                           placeholder="Confirm your password">
+                </div>
+
+                <div>
+                    <label for="company" class="block text-gray-700 text-sm font-bold mb-2">Company/Organization:</label>
+                    <input type="text" id="company" name="company"
+                           class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-green-500"
+                           placeholder="Enter your company name">
+                </div>
+
+                <div>
+                    <label for="position" class="block text-gray-700 text-sm font-bold mb-2">Position/Title:</label>
+                    <input type="text" id="position" name="position" required
+                           class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-green-500"
+                           placeholder="Enter your position/title">
+                </div>
+
+                <div>
+                    <label for="specialization" class="block text-gray-700 text-sm font-bold mb-2">Area of Specialization:</label>
+                    <select id="specialization" name="specialization" required
+                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-green-500">
+                        <option value="">Select your specialization</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Business & Management">Business & Management</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Research & Development">Research & Development</option>
+                        <option value="Quality Assurance">Quality Assurance</option>
+                        <option value="Operations">Operations</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="experience_years" class="block text-gray-700 text-sm font-bold mb-2">Years of Experience:</label>
+                    <select id="experience_years" name="experience_years" required
+                            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-green-500">
+                        <option value="">Select experience level</option>
+                        <option value="0-2">0-2 years</option>
+                        <option value="3-5">3-5 years</option>
+                        <option value="6-10">6-10 years</option>
+                        <option value="10+">10+ years</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-200">
+                    Create Monitor Account
+                </button>
+            </form>
+
+            <div class="text-center mt-4">
+                <a href="{{ url_for('login') }}" class="inline-block text-green-600 hover:text-green-800 font-semibold text-sm">
+                    Already have an account? Login here
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white p-8 mt-8 rounded-t-lg relative z-10">
+        <div class="container mx-auto text-center">
+            <h3 class="text-2xl font-bold mb-4">Contact LEONI</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-8 text-lg">
+                <p>Email: <a href="mailto:Stage.leoni.Tunisie@leoni.com" class="hover:underline">Stage.leoni.Tunisie@leoni.com</a></p>
+                <p>Phone: <a href="tel:+21631301890" class="hover:underline">+216 31 301 890</a></p>
+                <p>Address: ZONE INDUSTRIELLE DE MESSADINE-Route de Msaken-BP67,4000 Sousse</p>
+            </div>
+            <p class="mt-6 text-sm">&copy; 2025 LEONI. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

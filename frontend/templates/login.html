@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEONI Internship Login</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the background image and layout */
+        body {
+            /* Using a placeholder image for a self-contained example.
+               Replace with your actual image path: url("{{ url_for('static', filename='images/leonifactory.jpg') }}") */
+            background-image: url('static/images/leonifactory.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+        main {
+            flex-grow: 1;
+            padding: 1rem;
+        }
+        /* Custom button styling */
+        .btn-leoni {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .btn-leoni:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-white bg-opacity-90 shadow-md p-4 flex justify-between items-center rounded-b-lg mx-4 mt-4 relative z-10">
+        <div class="flex items-center">
+            <!-- Using a placeholder logo. Replace with your actual logo path: url_for('static', filename='images/leoni_logo.svg.png') -->
+            <img src="static/images/leoni_logo.svg.png" alt="Leoni Logo" class="h-10 rounded-md">
+        </div>
+        <nav>
+            <ul class="flex space-x-6 text-lg font-medium">
+                <li><a href="{{ url_for('index') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">HOME</a></li>
+                <!-- Corrected the signup link to point to the selection page -->
+                <li><a href="{{ url_for('signup_selection') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">SIGN UP</a></li>
+                <li><a href="{{ url_for('contact') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="relative z-10 flex-grow flex items-center justify-center p-4">
+        <!-- Flash messages for success or failure -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="absolute top-4 right-4 space-y-2">
+                    {% for category, message in messages %}
+                        <div class="bg-{{ 'red' if category == 'danger' or category == 'warning' else 'green' }}-100 border border-{{ 'red' if category == 'danger' or category == 'warning' else 'green' }}-400 text-{{ 'red' if category == 'danger' or category == 'warning' else 'green' }}-700 px-4 py-3 rounded-lg shadow-md relative" role="alert">
+                            <strong class="font-bold">{{ 'Success!' if category == 'success' else 'Error!' }}</strong>
+                            <span class="block sm:inline">{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="bg-white bg-opacity-90 p-8 rounded-xl shadow-lg w-full max-w-md text-center">
+            <h2 class="text-4xl font-extrabold text-blue-800 mb-8">LEONI Internship Login</h2>
+
+            <!-- The login form itself, pointing to the '/login' route -->
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="mb-4 text-left">
+                    <label for="username" class="block text-gray-700 text-lg font-bold mb-2">Username:</label>
+                    <input type="text" id="username" name="username" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" placeholder="Enter your username" required>
+                </div>
+                <div class="mb-6 text-left">
+                    <label for="password" class="block text-gray-700 text-lg font-bold mb-2">Password:</label>
+                    <input type="password" id="password" name="password" class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" placeholder="Enter your password" required>
+                </div>
+                <div class="flex items-center justify-between">
+                    <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-lg focus:outline-none focus:shadow-outline transition duration-200 btn-leoni">
+                        Log In
+                    </button>
+                </div>
+                <!-- Corrected the signup link to point to the selection page -->
+                <a href="{{ url_for('signup_selection') }}" class="inline-block text-blue-600 hover:text-blue-800 font-semibold text-md mt-4">
+                    No account yet? Create one here!
+                </a>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white p-8 mt-8 rounded-t-lg relative z-10">
+        <div class="container mx-auto text-center">
+            <h3 class="text-2xl font-bold mb-4">Contact LEONI</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y=0 sm:space-x-8 text-lg">
+                <p>Email: <a href="mailto:info@leoni.com" class="hover:underline">Stage.leoni.Tunisie@leoni.com</a></p>
+                <p>Phone: <a href="tel:+216" class="hover:underline">+216 31 301 890</a></p>
+                <p>Address:ZONE INDUSTRIELLE DE MESSADINE-Route de Msaken-BP67,4000 Sousse</p>
+            </div>
+            <p class="mt-6 text-sm">&copy; 2025 LEONI. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

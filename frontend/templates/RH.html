@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEONI RH Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url("{{ url_for('static', filename='images/leonifactory.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            color: #1F2937;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background-image: none;
+            background-color: #1F2937;
+            color: #E5E7EB;
+        }
+        body.dark-mode aside {
+            background-color: #111827;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+        }
+        body.dark-mode header { background-color: rgba(31, 41, 55, 0.9); }
+        body.dark-mode .content-section { background-color: rgba(31, 41, 55, 0.85); }
+        body.dark-mode h2 { color: #E5E7EB; }
+        body.dark-mode .summary-card {
+            background-color: #374151;
+            border-color: #4B5563;
+        }
+        body.dark-mode .summary-card h4, body.dark-mode .summary-card .count { color: white; }
+        body.dark-mode .summary-card .label { color: #D1D5DB; }
+        body.dark-mode .info-card {
+            background-color: rgba(55, 65, 81, 0.7);
+            border-color: rgba(75, 85, 99, 0.5);
+        }
+        body.dark-mode .info-card h4, body.dark-mode .info-card h3 { color: #93C5FD; }
+        body.dark-mode .info-card p { color: #D1D5DB; }
+        body.dark-mode a { color: #60A5FA; }
+
+        /* General Styles */
+        aside {
+            width: 320px;
+            background-color: #1F2937;
+            color: #E5E7EB;
+            padding: 2rem 1.5rem;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+            overflow-y: auto;
+            transition: background-color 0.3s;
+        }
+        .rh-info {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .rh-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #60A5FA;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            background-image: url('https://placehold.co/120x120/E5E7EB/60A5FA?text=RH');
+            background-size: cover;
+            background-position: center;
+        }
+        .nav-list { width: 100%; list-style: none; padding: 0; }
+        .nav-list-item {
+            display: flex; align-items: center; padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem; border-radius: 0.5rem; font-weight: 500;
+            font-size: 1rem; color: #E5E7EB; cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .nav-list-item:hover, .nav-list-item.active {
+            background-color: #3B82F6; color: white;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+        }
+        .nav-list-item i { margin-right: 1rem; min-width: 20px; font-size: 1.1rem; }
+        main { flex-grow: 1; padding: 2rem; display: flex; flex-direction: column; gap: 2rem; max-width: calc(100% - 320px); }
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem; border-radius: 0.75rem; display: flex;
+            justify-content: space-between; align-items: center; transition: background-color 0.3s;
+        }
+        .content-section {
+            flex-grow: 1; background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 0.75rem; padding: 2.5rem; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow-y: auto; transition: background-color 0.3s;
+        }
+        .content-section h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 2.5rem; transition: color 0.3s; }
+        
+        .summary-card {
+            background-color: white; padding: 2rem; border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); border: 1px solid #E5E7EB;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .progress-bar-container { width: 100%; height: 20px; background-color: #E5E7EB; border-radius: 9999px; overflow: hidden; }
+        .progress-bar { height: 100%; background-color: #3B82F6; border-radius: 9999px; transition: width 0.5s ease-in-out; }
+        .info-card {
+            background-color: rgba(255, 255, 255, 0.7); border-radius: 0.75rem;
+            padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid rgba(229, 231, 235, 0.5);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .info-card h4 { font-size: 1.5rem; font-weight: 700; color: #2563EB; margin-bottom: 1rem; }
+        .info-card ul { list-style-type: none; padding-left: 0; }
+        .notification-badge {
+            background-color: #EF4444; color: white; font-size: 0.75rem;
+            font-weight: 600; padding: 0.1rem 0.4rem; border-radius: 9999px;
+            position: absolute; top: -5px; right: -5px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <aside>
+        <div class="rh-info">
+            <div class="rh-avatar"></div>
+            <h3 class="text-xl font-bold text-white mb-1">Ms. Sarah Jeni</h3>
+            <p class="text-sm text-gray-400">Human Resources</p>
+        </div>
+
+        <nav class="nav-list w-full">
+            <ul class="w-full">
+                <li class="nav-list-item active" data-target="dashboard">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </li>
+                </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header class="w-full">
+            <div class="flex items-center">
+                <img src="{{ url_for('static', filename='images/leoni_logo.svg.png') }}" alt="Leoni Logo" class="h-10 rounded-md">
+            </div>
+            <div class="flex items-center space-x-6">
+                <button id="themeToggle" class="text-gray-800 text-lg dark:text-white transition-colors duration-300">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="relative">
+                    <i class="fas fa-bell text-gray-800 text-lg cursor-pointer dark:text-white transition-colors duration-300"></i>
+                </div>
+            </div>
+        </header>
+
+        <section id="content-container" class="content-section">
+            <div id="dashboard" class="details-panel active">
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <ul class="flashes mb-4">
+                        {% for message in messages %}
+                            <li class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded-md shadow-sm">{{ message }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+
+                <h2>RH Dashboard</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="summary-card p-6 flex flex-col items-center justify-center">
+                        <div class="text-6xl font-bold text-blue-600">{{ accepted | length }}</div>
+                        <div class="text-xl font-semibold text-gray-700 dark:text-gray-300 mt-2">Total Accepted</div>
+                    </div>
+                    <div class="summary-card p-6 flex flex-col items-center justify-center">
+                        <div class="text-6xl font-bold text-yellow-500">{{ pending | length }}</div>
+                        <div class="text-xl font-semibold text-gray-700 dark:text-gray-300 mt-2">Pending Applications</div>
+                    </div>
+                    <div class="summary-card p-6 flex flex-col items-center justify-center">
+                        <div class="text-6xl font-bold text-green-600">{{ rejected | length }}</div>
+                        <div class="text-xl font-semibold text-gray-700 dark:text-gray-300 mt-2">Total Rejected</div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Pending Applications</h3>
+                    <div id="applicationCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        {% for app in pending %}
+                            <div class="info-card flex justify-between items-center">
+                                <div>
+                                    <h4 class="text-xl font-bold">{{ app.applicant.first_name }} {{ app.applicant.last_name }}</h4>
+                                    <p class="text-gray-600 dark:text-gray-300 text-sm">Applied for: {{ app.department }}</p>
+                                </div>
+                                <div class="space-x-2">
+                                    <form action="{{ url_for('manage_application') }}" method="POST" style="display:inline;">
+                                        <input type="hidden" name="application_id" value="{{ app.id }}">
+                                        <input type="hidden" name="action" value="accept">
+                                        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-1 px-3 rounded-lg text-sm">Accept</button>
+                                    </form>
+                                    <form action="{{ url_for('manage_application') }}" method="POST" style="display:inline;">
+                                        <input type="hidden" name="application_id" value="{{ app.id }}">
+                                        <input type="hidden" name="action" value="reject">
+                                        <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-3 rounded-lg text-sm">Reject</button>
+                                    </form>
+                                </div>
+                            </div>
+                        {% else %}
+                            <p class="text-gray-500 dark:text-gray-400">No pending applications.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            </section>
+    </main>
+
+    <script>
+        // The JavaScript functions for handling the dashboard logic are now removed since the server-side handles it.
+        // You only need the client-side JavaScript for visual effects like dark mode.
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            themeToggleBtn.innerHTML = isDarkMode 
+                ? '<i class="fas fa-sun"></i>'
+                : '<i class="fas fa-moon"></i>';
+        });
+
+        // This script handles navigation to different sections of the dashboard
+        const navItems = document.querySelectorAll('.nav-list-item');
+        const detailPanels = document.querySelectorAll('.details-panel');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                detailPanels.forEach(panel => panel.style.display = 'none');
+
+                item.classList.add('active');
+                const targetId = item.dataset.target;
+                const targetPanel = document.getElementById(targetId);
+                if (targetPanel) {
+                    targetPanel.style.display = 'block';
+                }
+            });
+        });
+
+        // Show the dashboard panel on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('[data-target="dashboard"]').click();
+        });
+    </script>
+</body>
+</html>

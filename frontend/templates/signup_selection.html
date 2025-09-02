@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Internship Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --background-image-url: url("{{ url_for('static', filename='images/leonifactory.jpg') }}");
+        }
+
+        body {
+            background-image: var(--background-image-url);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex-grow: 1;
+            padding: 1rem;
+        }
+
+        .user-type-button {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .user-type-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <header class="bg-white bg-opacity-90 shadow-md p-4 flex justify-between items-center rounded-b-lg mx-4 mt-4 relative z-10">
+        <div class="flex items-center">
+            <!-- Ensure the logo path is correct -->
+            <img src="{{ url_for('static', filename='images/leoni_logo.svg.png') }}" alt="Leoni Logo" class="h-10 rounded-md" onerror="this.onerror=null; this.src='images/image_553002.png';">
+        </div>
+        <nav>
+            <ul class="flex space-x-6 text-lg font-medium">
+                <li><a href="{{ url_for('index') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">HOME </a></li>
+                <li><a href="{{ url_for('login') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">LOGIN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="relative z-10 flex-grow flex items-center justify-center p-4">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+                    {% for message in messages %}
+                        <li class="font-bold">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <div class="bg-white bg-opacity-90 p-8 rounded-xl shadow-lg w-full max-w-2xl text-center">
+            <h2 class="text-4xl font-extrabold text-blue-800 mb-8">Choose your role to create an account</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <!--
+                    THE FIX: The action is now url_for('sign_selection')
+                    This matches the route defined in your app.py file that handles the form submission.
+                -->
+                
+                <!-- Student Form -->
+                <form method="POST" action="{{ url_for('sign_selection') }}" class="w-full h-full">
+                    <input type="hidden" name="role" value="student">
+                    <button type="submit" class="user-type-button flex flex-col items-center justify-center p-4 w-full h-full bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                        <svg class="w-16 h-16 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 2.21-1.79 4-4 4s-4-1.79-4-4 1.79-4 4-4 4 1.79 4 4zm-6 9v-1a4 4 0 014-4h4a4 4 0 014 4v1m-6-16h.01M16.5 6.5a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path></svg>
+                        <span class="text-2xl font-semibold">STUDENT</span>
+                    </button>
+                </form>
+
+                <!-- Monitor Form -->
+                <form method="POST" action="{{ url_for('sign_selection') }}" class="w-full h-full">
+                    <input type="hidden" name="role" value="monitor">
+                    <button type="submit" class="user-type-button flex flex-col items-center justify-center p-4 w-full h-full bg-green-600 text-white rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-300">
+                        <svg class="w-16 h-16 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1v-3.25M3 10h18M5 14h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v5a2 2 0 002 2zm12-4h.01"></path></svg>
+                        <span class="text-2xl font-semibold">Monitor</span>
+                    </button>
+                </form>
+                
+                <!-- RH Form -->
+                <form method="POST" action="{{ url_for('sign_selection') }}" class="w-full h-full">
+                    <input type="hidden" name="role" value="rh">
+                    <button type="submit" class="user-type-button flex flex-col items-center justify-center p-4 w-full h-full bg-purple-600 text-white rounded-lg shadow-md hover:bg-purple-700 focus:outline-none focus:ring-4 focus:ring-purple-300">
+                        <svg class="w-16 h-16 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h-3v-4h-2V7L7 4m10 16L7 4m6 16h3M7 4H4"></path></svg>
+                        <span class="text-2xl font-semibold">RH</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-blue-800 text-white p-8 rounded-t-lg relative z-10 mt-auto">
+        <div class="container mx-auto text-center">
+            <h3 class="text-2xl font-bold mb-4">Contact LEONI</h3>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-8 text-lg">
+                <p>Email: <a href="mailto:info@leoni.com" class="hover:underline">Stage.leoni.Tunisie@leoni.com</a></p>
+                <p>Phone: <a href="tel:+216" class="hover:underline">+216 31 301 890</a></p>
+                <p>Address: ZONE INDUSTRIELLE DE MESSADINE-Route de Msaken-BP67,4000 Sousse</p>
+            </div>
+            <p class="mt-6 text-sm">&copy; 2025 LEONI. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

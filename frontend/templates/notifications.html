@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - LEONI Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='images/leonifactory.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="bg-white bg-opacity-90 shadow-md p-4 flex justify-between items-center rounded-b-lg mx-4 mt-4 relative z-10">
+        <div class="flex items-center">
+            <img src="{{ url_for('static', filename='images/leoni_logo.svg.png') }}" alt="Leoni Logo" class="h-10 rounded-md">
+            <h1 class="ml-4 text-xl font-bold text-blue-800">Notifications</h1>
+        </div>
+        <nav>
+            <ul class="flex space-x-6 text-lg font-medium">
+                {% if user.role == 'student' %}
+                    <li><a href="{{ url_for('student') }}" class="text-blue-600 hover:text-blue-800 font-semibold">Dashboard</a></li>
+                {% elif user.role == 'monitor' %}
+                    <li><a href="{{ url_for('monitor') }}" class="text-blue-600 hover:text-blue-800 font-semibold">Dashboard</a></li>
+                {% elif user.role == 'hr' %}
+                    <li><a href="{{ url_for('rh') }}" class="text-blue-600 hover:text-blue-800 font-semibold">Dashboard</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('mark_all_notifications_read') }}" class="text-green-600 hover:text-green-800 font-semibold">Mark All Read</a></li>
+                <li><a href="{{ url_for('logout') }}" class="text-red-600 hover:text-red-800 font-semibold">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="mx-4 mt-4 space-y-2">
+                {% for category, message in messages %}
+                    <div class="bg-{{ 'red' if category == 'danger' or category == 'warning' else 'green' }}-100 border border-{{ 'red' if category == 'danger' or category == 'warning' else 'green' }}-400 text-{{ 'red' if category == 'danger' or category == 'warning' else 'green' }}-700 px-4 py-3 rounded-lg shadow-md" role="alert">
+                        <strong class="font-bold">{{ 'Success!' if category == 'success' else 'Error!' if category == 'danger' else 'Warning!' if category == 'warning' else 'Info!' }}</strong>
+                        <span class="block sm:inline">{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="relative z-10 p-4">
+        <div class="bg-white bg-opacity-95 rounded-xl shadow-lg p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Your Notifications</h2>
+                {% if notifications %}
+                    <div class="text-sm text-gray-600">
+                        {{ notifications|selectattr('is_read', 'equalto', false)|list|length }} unread of {{ notifications|length }} total
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if notifications %}
+                <div class="space-y-3">
+                    {% for notification in notifications %}
+                        <div class="border rounded-lg p-4 {% if not notification.is_read %}bg-blue-50 border-blue-200{% else %}bg-gray-50 border-gray-200{% endif %} transition-colors duration-200">
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <!-- Notification Type Icon -->
+                                        {% if notification.type == 'task_assigned' %}
+                                            <span class="text-blue-600">📋</span>
+                                        {% elif notification.type == 'task_completed' %}
+                                            <span class="text-green-600">✅</span>
+                                        {% elif notification.type == 'task_ready_for_review' %}
+                                            <span class="text-purple-600">📝</span>
+                                        {% elif notification.type == 'task_approved' %}
+                                            <span class="text-green-600">🎉</span>
+                                        {% elif notification.type == 'task_revision_requested' %}
+                                            <span class="text-orange-600">📝</span>
+                                        {% elif notification.type == 'application_update' %}
+                                            <span class="text-orange-600">📄</span>
+                                        {% elif notification.type == 'hr_announcement' %}
+                                            <span class="text-purple-600">📢</span>
+                                        {% else %}
+                                            <span class="text-gray-600">📬</span>
+                                        {% endif %}
+                                        
+                                        <h3 class="font-semibold text-gray-800 {% if not notification.is_read %}font-bold{% endif %}">
+                                            {{ notification.title }}
+                                        </h3>
+                                        
+                                        {% if not notification.is_read %}
+                                            <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">New</span>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <p class="text-gray-700 mb-2">{{ notification.message }}</p>
+                                    
+                                    <div class="flex items-center space-x-4 text-xs text-gray-500">
+                                        <span>{{ notification.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                                        {% if notification.sender %}
+                                            <span>From: {{ notification.sender.full_name }}</span>
+                                        {% endif %}
+                                        {% if notification.is_read and notification.read_at %}
+                                            <span>Read: {{ notification.read_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="ml-4 flex flex-col space-y-2">
+                                    {% if not notification.is_read %}
+                                        <a href="{{ url_for('mark_notification_read', notification_id=notification.id) }}" 
+                                           class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                            Mark as read
+                                        </a>
+                                    {% endif %}
+                                    
+                                    <!-- Quick actions based on notification type -->
+                                    {% if notification.type == 'task_assigned' and notification.related_task_id %}
+                                        <a href="{{ url_for('tasks') }}" 
+                                           class="text-green-600 hover:text-green-800 text-sm font-medium">
+                                            View Task
+                                        </a>
+                                    {% elif notification.type == 'application_update' and notification.related_application_id %}
+                                        <a href="{{ url_for('application_status') }}" 
+                                           class="text-orange-600 hover:text-orange-800 text-sm font-medium">
+                                            View Application
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Pagination or Load More could go here -->
+                {% if notifications|length >= 50 %}
+                    <div class="text-center mt-6">
+                        <p class="text-gray-500">Showing recent 50 notifications</p>
+                    </div>
+                {% endif %}
+
+            {% else %}
+                <div class="text-center py-12">
+                    <div class="text-gray-400 text-6xl mb-4">🔔</div>
+                    <h3 class="text-xl font-semibold text-gray-600 mb-2">No notifications yet</h3>
+                    <p class="text-gray-500">You'll receive notifications about tasks, applications, and announcements here.</p>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

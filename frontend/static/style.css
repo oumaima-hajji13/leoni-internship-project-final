@@ -1,0 +1,91 @@
+
+body {
+            background-image: url('images/leonifactory.jpg'); /* Your specified background image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Makes the background fixed while scrolling */
+        }
+        main {
+            min-height: calc(100vh - 8rem - 8rem); /* Adjust main content height based on header/footer approximate height */
+        }
+        /* Animation for welcome text */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-text-1 {
+            animation: fadeInDown 1s ease-out forwards;
+        }
+        .animate-text-2 {
+            animation: fadeInDown 1s ease-out forwards 0.3s; /* Delay for second line */
+        }
+        .animate-button {
+            animation: fadeInUp 1s ease-out forwards 0.6s; /* Delay for button */
+        }
+html {
+    background-image: url('images/leonifactory.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    height: 100%; 
+}
+
+/* Repli pour les erreurs de chargement d'image pour les balises <img> spécifiques */
+img:not([src]):not([srcset]) {
+    content: url('https://placehold.co/100x40/cccccc/333333?text=Logo'); /* Espace réservé pour le logo */
+}
+
+/* Animation keyframe pour l'apparition et le glissement du texte */
+@keyframes fadeInUp1 {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp2 {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Applique les animations aux éléments spécifiques */
+.animate-text-1 {
+    animation: fadeInUp1 1s ease-out forwards;
+    animation-delay: 0.5s; /* Délai pour le premier texte */
+    opacity: 0; /* Commence caché */
+}
+
+.animate-text-2 {
+    animation: fadeInUp2 1s ease-out forwards;
+    animation-delay: 0.8s; /* Délai pour le deuxième texte */
+    opacity: 0; /* Commence caché */
+}
+
