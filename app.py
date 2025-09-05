@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, session
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
 import json
@@ -258,6 +258,81 @@ def signup_monitor():
 def contact():
     """Contact page"""
     return render_template('contact.html')
+all_offers = [
+    {
+        'id': 1,
+        'title': 'Software Development Internship',
+        'category': 'IT',
+        'description': 'Work on web and mobile applications, contributing to real projects and learning new technologies.',
+        'requirements_list': ['Python', 'SQL', 'Problem-solving'],
+        
+    },
+    {
+        'id': 2,
+        'title': 'Mechanical Engineering Internship',
+        'category': 'Engineering',
+        'description': 'Assist in the design and testing of new mechanical components for our automotive systems.',
+        'requirements_list': ['CAD software', 'Fluid dynamics', 'Prototyping'],
+        
+    },
+    {
+        'id': 3,
+        'title': 'Data Analyst Internship',
+        'category': 'IT',
+        'description': 'Analyze large datasets to provide business insights, support decision-making, and improve operational efficiency.',
+        'requirements_list': ['SQL', 'Data Visualization Tools (Tableau, Power BI)', 'Statistical Analysis'],
+        
+    },
+    {
+        'id': 4,
+        'title': 'Electrical Engineering Internship',
+        'category': 'Engineering',
+        'description': 'Contribute to the development and testing of electrical wiring harnesses for the automotive sector.',
+        'requirements_list': ['Circuit design', 'PCB layout', 'Matlab/Simulink'],
+        
+    },
+    {
+        'id': 5,
+        'title': 'Supply Chain Management Internship',
+        'category': 'Business & Management',
+        'description': 'Optimize logistics and inventory processes to enhance efficiency and reduce costs across the supply chain.',
+        'requirements_list': ['Logistics', 'Inventory Management', 'Analytical skills'],
+        
+    },
+    {
+        'id': 6,
+        'title': 'Human Resources Internship',
+        'category': 'Business & Management',
+        'description': 'Support the HR team with recruitment, employee relations, and administrative tasks.',
+        'requirements_list': ['Interpersonal skills', 'Organizational abilities', 'MS Office'],
+        
+    },
+    {
+        'id': 7,
+        'title': 'Industrial Engineering Internship',
+        'category': 'Engineering',
+        'description': 'Analyze and improve manufacturing processes to increase productivity and ensure quality control on the factory floor.',
+        'requirements_list': ['Lean Manufacturing', 'Process Optimization', 'Project Management'],
+        
+    },
+    {
+        'id': 8,
+        'title': 'Finance & Accounting Internship',
+        'category': 'Finance',
+        'description': 'Assist with financial reporting, budgeting, and variance analysis to support the finance department.',
+        'requirements_list': ['Financial analysis', 'Excel proficiency', 'Accounting principles'],
+        
+    },
+    {
+        'id': 9,
+        'title': 'Marketing & Communications Internship',
+        'category': 'Business & Management',
+        'description': 'Help develop and implement digital marketing campaigns and manage social media channels to promote LEONI.',
+        'requirements_list': ['Social media marketing', 'Content creation', 'Communication skills'],
+        
+    }
+]
+
 
 @app.route('/offers')
 def offers():

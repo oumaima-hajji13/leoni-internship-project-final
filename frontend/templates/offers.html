@@ -4,58 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LEONI Internship Offers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        :root {
-            --background-image-url: url("{{ url_for('static', filename='images/leonifactory.jpg') }}");
-        }
-
         body {
-            background-image: var(--background-image-url);
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-        }
-        main {
-            flex-grow: 1; /* Allows main to take up remaining vertical space */
-            padding: 1rem; /* Add some padding around the content */
+            font-family: 'Poppins', sans-serif;
+            background-color: #f3f4f6;
         }
     </style>
 </head>
 <body class="flex flex-col min-h-screen">
-    <header class="bg-white bg-opacity-90 shadow-md p-4 flex justify-between items-center rounded-b-lg mx-4 mt-4 relative z-10">
+    <header class="bg-white bg-opacity-90 shadow-lg p-4 flex justify-between items-center rounded-b-lg mx-4 mt-4 relative z-20 transition duration-300 hover:shadow-2xl">
         <div class="flex items-center">
-            <img src="{{ url_for('static', filename='images/leoni_logo.svg.png') }}" alt="Leoni Logo" class="h-10 rounded-md" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/image_553002.png') }}';">
+            <img src="{{ url_for('static', filename='images/leoni_logo.svg.png') }}" alt="Leoni Logo" class="h-12 rounded-md transition transform hover:scale-105" onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/image_553002.png') }}';">
         </div>
 
         <nav>
-            <ul class="flex space-x-6 text-lg font-medium">
-                <li><a href="{{ url_for('index') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">HOME </a></li>
-                <li><a href="{{ url_for('contact') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold">CONTACT</a></li>
+            <ul class="flex space-x-6 text-lg font-semibold">
+                <li><a href="{{ url_for('index') }}" class="nav-link text-blue-600 hover:text-blue-800 transition duration-300">HOME</a></li>
+                <li><a href="{{ url_for('contact') }}" class="nav-link text-blue-600 hover:text-blue-800 transition duration-300">CONTACT</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="relative z-10">
+    <main class="relative z-10 flex-grow">
         <section class="bg-white bg-opacity-90 p-8 mt-8 mx-4 rounded-xl shadow-lg">
-            <h2 class="text-4xl font-bold text-blue-800 text-center mb-8">Discover Your Future at LEONI</h2>
+            <h2 class="text-4xl font-bold text-blue-800 text-center mb-4">Discover Your Future at LEONI</h2>
+            <p class="text-center text-gray-700 text-lg max-w-2xl mx-auto mb-8">
+                Unlock unparalleled opportunities with LEONI's comprehensive internship programs. We believe in fostering the next generation of talent.
+            </p>
             <div class="flex flex-col md:flex-row items-center md:space-x-8">
                 <div class="md:w-1/2 mb-6 md:mb-0">
-                    <p class="text-xl font-semibold text-blue-700 mb-4">
-                        Unlock unparalleled opportunities with LEONI's comprehensive internship programs.
-                    </p>
                     <p class="text-gray-700 text-lg leading-relaxed mb-4">
-                        At LEONI, we believe in fostering the next generation of talent. Our internship offers provide hands-on experience in a dynamic, global environment, working alongside industry experts. You'll contribute to real-world projects, develop essential skills, and gain valuable insights into the automotive and industrial sectors.
+                        Our internship offers provide hands-on experience in a dynamic, global environment, working alongside industry experts. You'll contribute to real-world projects, develop essential skills, and gain valuable insights into the automotive and industrial sectors.
                     </p>
                     <p class="text-gray-700 text-lg leading-relaxed">
                         Choose LEONI for an internship that goes beyond expectations. We offer a supportive learning atmosphere, mentorship, and the chance to make a tangible impact. This is more than just an internship; it's your first step towards a brilliant and impactful career.
                     </p>
-                    <div class="text-center md:text-left mt-8">
-                        <a href="{{ url_for('offers') }}" class="inline-block bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-800 transition duration-300 ease-in-out">
-                            View All Offers
-                        </a>
-                    </div>
                 </div>
                 <div class="md:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <img src="{{ url_for('static', filename='images/l4.jpg') }}" alt="Intern working" class="w-full h-auto rounded-lg shadow-md transform transition duration-300 hover:scale-105 hover:shadow-xl">
@@ -69,47 +56,19 @@
             {% if offers %}
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {% for offer in offers %}
-                        <div class="bg-gray-100 p-6 rounded-lg shadow-md hover:shadow-xl transform transition duration-300 hover:scale-105 cursor-pointer border-t-4 border-blue-600">
+                        <div class="bg-gray-100 p-6 rounded-lg shadow-md hover:shadow-xl transform transition duration-300 hover:scale-105 cursor-pointer border-t-4 border-blue-600 flex flex-col">
                             <h3 class="text-2xl font-bold text-blue-800 mb-3">{{ offer.title }}</h3>
                             <p class="text-gray-700 mb-2"><strong>Category:</strong> {{ offer.category }}</p>
-                            <p class="text-gray-700 mb-4">{{ offer.description }}</p>
-                            <p class="text-gray-700 text-sm"><strong>Requirements:</strong> {{ offer.requirements }}</p>
+                            <p class="text-gray-700 mb-4 flex-grow">{{ offer.description }}</p>
+                            <p class="text-gray-700 text-sm"><strong>Requirements:</strong>
+                                {% for req in offer.requirements_list %}
+                                    <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mr-1 mb-1">{{ req }}</span>
+                                {% endfor %}
+                            </p>
                             <p class="text-gray-500 text-xs mt-2">Posted on: {{ offer.date_posted.strftime('%Y-%m-%d') }}</p>
-                            <a href="{{ url_for('application_form', offer_id=offer.id) }}" class="mt-4 inline-block bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Apply Now</a>
+                            <a href="{{ url_for('application_form', offer_id=offer.id) }}" class="mt-4 inline-block bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-center">Apply Now</a>
                         </div>
                     {% endfor %}
-                    <div class="bg-gray-100 p-6 rounded-lg shadow-md hover:shadow-xl transform transition duration-300 hover:scale-105 cursor-pointer border-t-4 border-blue-600">
-                        <h3 class="text-2xl font-bold text-blue-800 mb-3">Marketing Internship</h3>
-                        <p class="text-gray-700 mb-2"><strong>Category:</strong> Marketing</p>
-                        <p class="text-gray-700 mb-4">Join our marketing team to develop and execute campaigns, analyze market trends, and engage with our audience.</p>
-                        <p class="text-gray-700 text-sm"><strong>Requirements:</strong> Strong communication skills, familiarity with digital marketing tools.</p>
-                        <p class="text-gray-500 text-xs mt-2">Posted on: 2025-08-20</p>
-                        <a href="{{ url_for('application_form', offer_id=101) }}" class="mt-4 inline-block bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Apply Now</a>
-                    </div>
-                    <div class="bg-gray-100 p-6 rounded-lg shadow-md hover:shadow-xl transform transition duration-300 hover:scale-105 cursor-pointer border-t-4 border-blue-600">
-                        <h3 class="text-2xl font-bold text-blue-800 mb-3">Production Engineering Internship</h3>
-                        <p class="text-gray-700 mb-2"><strong>Category:</strong> Production</p>
-                        <p class="text-gray-700 mb-4">Work on the factory floor to optimize production processes, improve efficiency, and ensure quality control.</p>
-                        <p class="text-gray-700 text-sm"><strong>Requirements:</strong> Knowledge of manufacturing processes, problem-solving skills.</p>
-                        <p class="text-gray-500 text-xs mt-2">Posted on: 2025-08-25</p>
-                        <a href="{{ url_for('application_form', offer_id=102) }}" class="mt-4 inline-block bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Apply Now</a>
-                    </div>
-                    <div class="bg-gray-100 p-6 rounded-lg shadow-md hover:shadow-xl transform transition duration-300 hover:scale-105 cursor-pointer border-t-4 border-blue-600">
-                        <h3 class="text-2xl font-bold text-blue-800 mb-3">Finance Internship</h3>
-                        <p class="text-gray-700 mb-2"><strong>Category:</strong> Finance</p>
-                        <p class="text-gray-700 mb-4">Assist the finance department with budgeting, financial analysis, and reporting.</p>
-                        <p class="text-gray-700 text-sm"><strong>Requirements:</strong> Strong analytical skills, proficiency in Excel.</p>
-                        <p class="text-gray-500 text-xs mt-2">Posted on: 2025-08-15</p>
-                        <a href="{{ url_for('application_form', offer_id=103) }}" class="mt-4 inline-block bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Apply Now</a>
-                    </div>
-                    <div class="bg-gray-100 p-6 rounded-lg shadow-md hover:shadow-xl transform transition duration-300 hover:scale-105 cursor-pointer border-t-4 border-blue-600">
-                        <h3 class="text-2xl font-bold text-blue-800 mb-3">Human Resources (RH) Internship</h3>
-                        <p class="text-gray-700 mb-2"><strong>Category:</strong> RH</p>
-                        <p class="text-gray-700 mb-4">Support the HR team with recruitment, employee relations, and administrative tasks.</p>
-                        <p class="text-gray-700 text-sm"><strong>Requirements:</strong> Excellent interpersonal skills, organizational abilities.</p>
-                        <p class="text-gray-500 text-xs mt-2">Posted on: 2025-08-10</p>
-                        <a href="{{ url_for('application_form', offer_id=104) }}" class="mt-4 inline-block bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Apply Now</a>
-                    </div>
                 </div>
             {% else %}
                 <p class="text-center text-gray-700 text-xl">No internship offers available at the moment.</p>
@@ -121,9 +80,9 @@
         <div class="container mx-auto text-center">
             <h3 class="text-2xl font-bold mb-4">Contact LEONI</h3>
             <div class="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-8 text-lg">
-                <p>Email: <a href="mailto:info@leoni.com" class="hover:underline">Stage.leoni.Tunisie@leoni.com</a></p>
-                <p>Phone: <a href="tel:+216" class="hover:underline">+216 31 301 890</a></p>
-                <p>Address:ZONE INDUSTRIELLE DE MESSADINE-Route de Msaken-BP67,4000 Sousse </p>
+                <p>Email: <a href="mailto:Stage.leoni.Tunisie@leoni.com" class="hover:underline">Stage.leoni.Tunisie@leoni.com</a></p>
+                <p>Phone: <a href="tel:+21631301890" class="hover:underline">+216 31 301 890</a></p>
+                <p>Address: ZONE INDUSTRIELLE DE MESSADINE-Route de Msaken-BP67, 4000 Sousse</p>
             </div>
             <p class="mt-6 text-sm">&copy; 2025 LEONI. All rights reserved.</p>
         </div>
